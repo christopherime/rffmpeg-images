@@ -40,6 +40,7 @@ install_baked_plugin() {
     cp -r "${source}"/* "/config/plugins/${folder}/"
 }
 install_baked_plugin FileTransformation 5e87cc92-571a-4d8d-8d98-d2d4147f9f90 /jellyfin-file-transformation/plugin
+install_baked_plugin Doomsday 81b22e4d-41fe-45f9-a86b-3600b32c8bd4 /jellyfin-doomsday/plugin
 if [ "${WEBTOON_READER_DEV_PLUGIN:-}" != "1" ]; then
     install_baked_plugin WebtoonReader d759c36d-274c-42f6-a32a-b7c482536b4d /jellyfin-webtoon-reader/plugin
 fi

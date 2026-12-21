@@ -101,6 +101,41 @@ RUN mkdir -p /jellyfin-file-transformation/plugin \
     && unzip -q /tmp/ft.zip -d /jellyfin-file-transformation/plugin \
     && rm /tmp/ft.zip
 
+# --- Doomsday -------------------------------------------------------------
+# tjklint/jellyfin-doomsday: franchise watch orders served at /Doomsday/.
+# Same pattern: baked in, copied into /config/plugins on every start. Its
+# header button uses File Transformation (above). The release zip holds
+# only the DLL, so meta.json is written here: it carries the GUID that the
+# entrypoint uses to remove dashboard-installed copies. Pinned by SHA-256;
+# the manifest's md5 (01dc2bc6...) matched the same asset (2026-12-21).
+# Releases are per Jellyfin ABI: the ".12" build is the 12.4 one.
+ARG DOOMSDAY_VERSION=2.5.0.12
+ARG DOOMSDAY_TAG=v2.5.0
+ARG DOOMSDAY_SHA256=903a9911c867076b13542b60677c332b06e301e687444aa9ea6e47317d957138
+RUN mkdir -p /jellyfin-doomsday/plugin \
+    && curl -fsSL -o /tmp/doomsday.zip \
+        "https://github.com/tjklint/jellyfin-doomsday/releases/download/${DOOMSDAY_TAG}/doomsday_${DOOMSDAY_VERSION}.zip" \
+    && echo "${DOOMSDAY_SHA256}  /tmp/doomsday.zip" | sha256sum -c - \
+    && unzip -q /tmp/doomsday.zip -d /jellyfin-doomsday/plugin \
+    && rm /tmp/doomsday.zip \
+    && printf '%s\n' \
+        '{' \
+        '  "category": "General",' \
+        '  "changelog": "",' \
+        '  "description": "Franchise watch orders for Jellyfin.",' \
+        '  "guid": "81b22e4d-41fe-45f9-a86b-3600b32c8bd4",' \
+        '  "name": "Doomsday",' \
+        '  "overview": "Franchise watch orders as road maps.",' \
+        '  "owner": "tjklint",' \
+        '  "targetAbi": "12.4.0.0",' \
+        '  "timestamp": "2026-12-21T00:16:03Z",' \
+        "  \"version\": \"${DOOMSDAY_VERSION}\"," \
+        '  "status": "Active",' \
+        '  "autoUpdate": false,' \
+        '  "imagePath": "",' \
+        '  "assemblies": []' \
+        '}' > /jellyfin-doomsday/plugin/meta.json
+
 COPY database.xml /jellyfin-pgsql/database.xml
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh

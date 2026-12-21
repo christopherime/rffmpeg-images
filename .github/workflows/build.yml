@@ -30,7 +30,9 @@ env:
   # 12.4.0-3: Webtoon Reader 1.1.0.0 (the strip's width follows the screen).
   # 12.4.0-4: Webtoon Reader 1.2.0.0 (zoom past the screen width).
   # 12.4.0-5: Webtoon Reader 1.3.0.0 (the webtoon shelf).
-  PGSQL_TAG_12: "12.4.0-6"
+  # 12.4.0-6: Webtoon Reader 1.3.1.0.
+  # 12.4.0-7: + Doomsday 2.5.0.12 (franchise watch orders, /Doomsday/).
+  PGSQL_TAG_12: "12.4.0-7"
 
 jobs:
   build:
